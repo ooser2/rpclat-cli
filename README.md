@@ -16,4 +16,8 @@ Run five samples per endpoint:
 python -m rpclat.cli endpoints.txt --samples 5
 ```
 
+The table shows success count, median and p95 latency in milliseconds, and the
+highest block seen. Exit code 0 means every sample succeeded, 1 means at least
+one endpoint failed, and 2 means the input file could not be used.
+
 Unit tests run with `python -m unittest discover -s tests`.
