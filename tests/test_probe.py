@@ -84,6 +84,14 @@ class ProbeEndpointTest(unittest.TestCase):
         self.assertEqual(report.successes, 0)
         self.assertIn("bad block quantity", report.samples[0].error)
 
+    def test_empty_report_has_no_statistics(self):
+        transport, _ = scripted_transport([OSError("timed out")])
+        report = probe_endpoint(RpcClient(transport=transport), Endpoint("local", LOCAL), 1)
+        self.assertIsNone(report.median_latency_ms())
+        self.assertIsNone(report.p95_latency_ms())
+        self.assertIsNone(report.latest_block())
+        self.assertAlmostEqual(report.error_rate, 1.0)
+
 
 class StoreTest(unittest.TestCase):
     def setUp(self):
